@@ -28,9 +28,14 @@ internal sealed class LauncherForm : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = true;
-        ClientSize = new Size(800, 600);
+        ClientSize = new Size(600, 480);
         BackColor = ParseColor(configuration.BackgroundColor, "backgroundColor");
         LoadBackgroundImage(configuration.BackgroundImage);
+        if (BackgroundImage is not null)
+        {
+            ClientSize = BackgroundImage.Size;
+        }
+
         BackgroundImageLayout = ImageLayout.None;
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 10);
@@ -404,7 +409,11 @@ internal sealed class LauncherForm : Form
 
         if (installed is null)
         {
-            AddButton("Instalar", async (_, _) => await RunInstallerAsync());
+            var installerPath = _configuration.ResolveDiscPath(_rootDirectory, _configuration.InstallerPath);
+            if (File.Exists(installerPath))
+            {
+                AddButton("Instalar", async (_, _) => await RunInstallerAsync());
+            }
         }
         else
         {
@@ -431,20 +440,22 @@ internal sealed class LauncherForm : Form
 
     private void AddButton(string text, EventHandler onClick)
     {
-        var button = new Button
+        var buttonMargin = _buttonStack.FlowDirection == FlowDirection.LeftToRight
+            ? new Padding(4, 4, 4, 8)
+            : new Padding(0, 4, 0, 8);
+        var button = new LauncherButton(_buttonsBorderSize, _buttonsBorderColor)
         {
             Text = text,
             Width = 220,
             Height = 42,
-            Margin = new Padding(0, 4, 0, 8),
+            Margin = buttonMargin,
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.Transparent,
             ForeColor = Color.White,
             Font = _buttonsFont,
             Cursor = Cursors.Hand
         };
-        button.FlatAppearance.BorderSize = _buttonsBorderSize;
-        button.FlatAppearance.BorderColor = _buttonsBorderColor;
+        button.FlatAppearance.BorderSize = 0;
         button.FlatAppearance.MouseOverBackColor = Color.Transparent;
         button.FlatAppearance.MouseDownBackColor = Color.Transparent;
         button.Click += onClick;
@@ -518,12 +529,7 @@ internal sealed class LauncherForm : Form
         button.BackgroundImage?.Dispose();
         button.BackgroundImage = image;
         button.BackgroundImageLayout = ImageLayout.Stretch;
-        button.FlatAppearance.BorderSize = ReferenceEquals(_hoveredButton, button)
-            ? Math.Max(_buttonsBorderSize, 2)
-            : _buttonsBorderSize;
-        button.FlatAppearance.BorderColor = ReferenceEquals(_hoveredButton, button)
-            ? Color.White
-            : _buttonsBorderColor;
+        button.FlatAppearance.BorderSize = 0;
     }
 
     private bool TryGetExtrasDirectory(out string path)
@@ -738,6 +744,41 @@ internal sealed class LauncherForm : Form
             using var brush = new SolidBrush(
                 Color.FromArgb(alpha, _overlayColor.R, _overlayColor.G, _overlayColor.B));
             e.Graphics.FillRectangle(brush, ClientRectangle);
+        }
+    }
+
+    private sealed class LauncherButton : Button
+    {
+        private readonly int _borderSize;
+        private readonly Color _borderColor;
+
+        public LauncherButton(int borderSize, Color borderColor)
+        {
+            _borderSize = borderSize;
+            _borderColor = borderColor;
+        }
+
+        protected override bool ShowFocusCues => false;
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+
+            if (_borderSize == 0)
+            {
+                return;
+            }
+
+            using var pen = new Pen(_borderColor);
+            for (var inset = 0; inset < _borderSize; inset++)
+            {
+                e.Graphics.DrawRectangle(
+                    pen,
+                    inset,
+                    inset,
+                    Width - 1 - inset * 2,
+                    Height - 1 - inset * 2);
+            }
         }
     }
 

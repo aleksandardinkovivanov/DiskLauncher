@@ -9,11 +9,11 @@ Edita `launcher.json` antes de distribuirlo. Sustituye `applicationGuid` por el 
 
 - `displayName`: título que aparece en la ventana.
 - `applicationGuid`: GUID registrado por el instalador bajo `...\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{GUID}`.
-- `installerPath` y `installerArguments`: instalador relativo a la raíz del disco y sus argumentos.
+- `installerPath` y `installerArguments`: instalador relativo a la raíz del disco y sus argumentos. El botón "Instalar" solo aparece si el archivo configurado existe.
 - `extrasDirectory`: carpeta opcional de contenido extra, relativa a la raíz del disco. El botón solo aparece si existe.
 - `simulateInstalled`: si es `true`, simula que el juego está instalado sin consultar el registro. Los botones de juego se muestran aunque los ejecutables no existan y se resuelven relativos a la raíz del launcher. No se muestra el botón de desinstalar.
 - `backgroundColor`: color de fondo de la ventana en hexadecimal `#RRGGBB`.
-- `backgroundImage`: ruta opcional de una imagen relativa a la raíz del disco. Si existe, se ajusta a la ventana sin deformarla ni dejar franjas, centrando el recorte; si falta o se omite, se usa `backgroundColor`.
+- `backgroundImage`: ruta opcional de una imagen relativa a la raíz del disco. Si existe, el área de la ventana toma sus dimensiones; si falta o se omite, el tamaño predeterminado es 600×480 y se usa `backgroundColor`.
 - `titleEnabled`: si es `true`, muestra el título en la parte superior; si es `false`, oculta completamente la etiqueta del título.
 - `titleBackgroundColor`: color de fondo de la etiqueta del título en hexadecimal `#RRGGBB`.
 - `titleBackgroundOpacity`: opacidad del fondo de la etiqueta del título como porcentaje entero entre `0` (transparente) y `100` (opaco).
