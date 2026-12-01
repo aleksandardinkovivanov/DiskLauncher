@@ -1,0 +1,36 @@
+{
+  "displayName": "Uncharted: Legacy of Thieves Collection",
+  "applicationGuid": "191873F4-2BE0-483F-A6D6-36631E00F219",
+  "installerPath": "InstallSetup.exe",
+  "installerArguments": "",
+  "extrasDirectory": "Extras",
+  "simulateInstalled": false,
+  "backgroundColor": "#191C24",
+  "backgroundImage": "background.png",
+  "titleEnabled": true,
+  "titleBackgroundColor": "#191C24",
+  "titleBackgroundOpacity": 0,
+  "titleFont": "Segoe UI",
+  "titleFontSize": 22,
+  "buttonsColor": "#191C24",
+  "buttonsOpacity": 0,
+  "buttonsFont": "Segoe UI",
+  "buttonsFontSize": 10,
+  "buttonsBorderSize": 0,
+  "buttonsBorderColor": "#FFFFFF",
+  "buttonsVPos": 50,
+  "buttonsHPos": 50,
+  "buttonsOrder": "vertical",
+  "games": [
+    {
+      "name": "Uncharted 4",
+      "executablePath": "u4.exe",
+      "gameArguments": ""
+    },
+    {
+      "name": "The Lost Legacy",
+      "executablePath": "tll.exe",
+      "gameArguments": ""
+    }
+  ]
+}
